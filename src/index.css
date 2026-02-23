@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Ultra-modern dark theme - Deep navy/black */
+    --background: 220 23% 5%;
+    --foreground: 0 0% 98%;
+
+    /* Cards - Glassmorphism dark */
+    --card: 220 20% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 220 20% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Primary - Neon Purple/Magenta */
+    --primary: 301 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Electric Cyan */
+    --secondary: 200 97% 67%;
+    --secondary-foreground: 220 23% 5%;
+
+    /* Muted */
+    --muted: 220 20% 12%;
+    --muted-foreground: 220 10% 55%;
+
+    /* Accent - Glassmorphism highlight */
+    --accent: 220 20% 15%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Semantic colors - Neon variants */
+    --success: 158 80% 50%;
+    --success-foreground: 0 0% 100%;
+    --success-muted: 158 80% 15%;
+    
+    --warning: 38 100% 55%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 38 100% 15%;
+    
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-muted: 0 80% 15%;
+
+    --info: 200 97% 55%;
+    --info-foreground: 0 0% 100%;
+    --info-muted: 200 97% 15%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 301 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Chart colors - Neon palette */
+    --chart-magenta: 301 100% 50%;
+    --chart-cyan: 200 97% 67%;
+    --chart-blue: 217 97% 49%;
+    --chart-green: 158 80% 50%;
+    --chart-purple: 270 80% 60%;
+    --chart-rose: 350 100% 65%;
+    --chart-amber: 38 100% 55%;
+    --chart-slate: 220 10% 50%;
+
+    /* Gradient colors */
+    --gradient-start: 301 100% 50%;
+    --gradient-mid: 200 97% 67%;
+    --gradient-end: 217 97% 49%;
+
+    /* Glassmorphism shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 10px 25px -5px hsl(0 0% 0% / 0.5);
+    --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 30px -5px hsl(301 100% 50% / 0.3);
+
+    /* Sidebar - Dark glassmorphism */
+    --sidebar-background: 220 23% 6%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 301 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 12%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 301 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-foreground;
+  }
+}
+
+@layer components {
+  .dashboard-card {
+    @apply bg-card/60 backdrop-blur-xl rounded-xl border border-border/50 p-6;
+    box-shadow: var(--shadow-card);
+    background: linear-gradient(
+      135deg,
+      hsl(220 20% 10% / 0.8) 0%,
+      hsl(220 20% 6% / 0.6) 100%
+    );
+  }
+
+  .metric-value {
+    @apply text-3xl font-bold tracking-tight text-foreground;
+  }
+
+  .metric-label {
+    @apply text-sm text-muted-foreground font-medium;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+
+  .chart-caption {
+    @apply text-xs text-muted-foreground mt-2;
+  }
+
+  .insight-card {
+    @apply bg-card/40 backdrop-blur-lg rounded-lg border border-border/40 p-4;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .glass-effect {
+    @apply bg-card/30 backdrop-blur-xl border border-white/10;
+  }
+
+  .neon-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: linear-gradient(135deg, #ff00fa 0%, #57c1fd 50%, #0365f7 100%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #ff00fa 0%, #57c1fd 50%, #0365f7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-border {
+    border-image: linear-gradient(135deg, #ff00fa 0%, #57c1fd 50%, #0365f7 100%) 1;
+  }
+
+  .gradient-score {
+    background: conic-gradient(
+      from 180deg,
+      hsl(var(--success)) 0deg,
+      hsl(var(--warning)) 180deg,
+      hsl(var(--destructive)) 360deg
+    );
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      135deg,
+      hsl(220 20% 12% / 0.6) 0%,
+      hsl(220 20% 8% / 0.4) 100%
+    );
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(220 15% 25% / 0.3);
+  }
+
+  .neon-border {
+    position: relative;
+  }
+
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, #ff00fa 0%, #57c1fd 50%, #0365f7 100%);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.5;
+    filter: blur(8px);
+  }
+}

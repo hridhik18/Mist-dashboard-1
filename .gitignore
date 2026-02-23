@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+build/
+.vite/
+.vercel/
+.next/
+
+# env files
+.env
+.env.*
+!.env.example
+
+# backend
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+backend/output/
+backend/.venv/
+backend/venv/
+
